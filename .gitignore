@@ -1,0 +1,6 @@
+# Fichiers contenant des secrets
+.env
+**/.env
+
+# Fichiers temporaires
+*.log
