@@ -9,7 +9,6 @@
 L'objectif de ce TP est de déployer une application WordPress associée à une base de données MySQL à l'aide de conteneurs Docker, uniquement en ligne de commande.
 
 Le TP permet de mettre en pratique :
-
 - La création d'un réseau Docker dédié.
 - Le déploiement de conteneurs.
 - La gestion des volumes persistants.
@@ -29,13 +28,12 @@ L'infrastructure repose sur deux conteneurs Docker :
 Les deux conteneurs utilisent le réseau Docker `reseau-wordpress`.
 
 Deux volumes nommés permettent de conserver les données :
-
 - `volume-mysql` : données de la base MySQL.
 - `volume-wordpress` : fichiers de WordPress.
 
 WordPress est accessible depuis le navigateur à l'adresse :
 
-http://localhost:3000
+`http://localhost:3000`
 
 ## 3. Création du réseau Docker
 
@@ -51,9 +49,7 @@ Vérification :
 sudo docker network inspect reseau-wordpress
 ```
 
-Le réseau utilise le pilote bridge.
-
-![Création du réseau Docker](captures/01-reseau-docker.png)
+Le réseau utilise le pilote `bridge`.
 
 ## 4. Déploiement de MySQL
 
@@ -80,8 +76,6 @@ sudo docker run -d \
 Le conteneur est connecté au réseau `reseau-wordpress`.
 
 Le volume `volume-mysql` conserve les données de la base de données indépendamment du cycle de vie du conteneur.
-
-![Démarrage du conteneur MySQL](captures/02-mysql-demarrage.png)
 
 ## 5. Déploiement de WordPress
 
@@ -125,31 +119,23 @@ Commande utilisée :
 sudo docker ps
 ```
 
-Les deux conteneurs doivent apparaître avec le statut Up.
-
-![Vérification des conteneurs actifs](captures/03-conteneurs-actifs.png)
+Les deux conteneurs doivent apparaître avec le statut `Up`.
 
 WordPress est accessible à l'adresse :
 
-http://localhost:3000
+`http://localhost:3000`
 
 L'installation initiale a ensuite été réalisée depuis l'interface web de WordPress.
 
 Un compte administrateur a été créé pour accéder à l'interface d'administration :
 
-http://localhost:3000/wp-admin
-
-![Installation de WordPress](captures/05-installation-wordpress.png)
+`http://localhost:3000/wp-admin`
 
 ## 7. Création d'un article WordPress
 
 Un article intitulé **Mon premier article Docker** a été créé depuis l'administration WordPress.
 
 Son contenu permet notamment de vérifier que les données de l'application sont conservées après suppression des conteneurs.
-
-![Article WordPress publié](captures/04-article-publie.png)
-
-![Vérification de la publication de l'article](captures/06-article-publie.png)
 
 ## 8. Suppression des conteneurs
 
@@ -167,15 +153,13 @@ sudo docker ps -a
 
 Les conteneurs WordPress et MySQL ne sont plus présents.
 
-Important : les volumes n'ont pas été supprimés. Les données restent donc conservées.
-
-![Suppression des conteneurs](captures/07-conteneurs-supprimes.png)
+**Important :** les volumes n'ont pas été supprimés. Les données restent donc conservées.
 
 ## 9. Recréation des conteneurs
 
 Les deux conteneurs ont été recréés en utilisant exactement les mêmes noms, réseau et volumes.
 
-**MySQL :**
+MySQL :
 
 ```bash
 sudo docker run -d \
@@ -189,7 +173,7 @@ sudo docker run -d \
   mysql:8.4
 ```
 
-**WordPress :**
+WordPress :
 
 ```bash
 sudo docker run -d \
@@ -212,19 +196,15 @@ sudo docker ps
 
 Les deux conteneurs sont de nouveau actifs.
 
-![Recréation des conteneurs](captures/08-conteneurs-recrees.png)
-
 ## 10. Vérification de la persistance
 
 Après la recréation des conteneurs, l'application WordPress a été ouverte à nouveau sur :
 
-http://localhost:3000
+`http://localhost:3000`
 
 L'article **Mon premier article Docker** était toujours présent dans WordPress.
 
 Ce résultat confirme que les données ont été conservées grâce aux volumes Docker, malgré la suppression et la recréation des conteneurs.
-
-![Vérification de la persistance de l'article](captures/09-persistance-article.png)
 
 ## 11. Problèmes rencontrés et corrections
 
@@ -269,7 +249,6 @@ Lors du test, les conteneurs ont été supprimés sans supprimer les volumes. Le
 Ce TP a permis de déployer une application WordPress associée à une base de données MySQL à l'aide de Docker en ligne de commande.
 
 Les objectifs du niveau 1 ont été atteints :
-
 - Création d'un réseau Docker dédié.
 - Déploiement de MySQL avec un volume persistant et un mot de passe.
 - Déploiement de WordPress avec son propre volume.
@@ -280,3 +259,15 @@ Les objectifs du niveau 1 ont été atteints :
 - Vérification de la persistance de l'article.
 
 Le test final confirme l'intérêt des volumes Docker : les données persistent indépendamment de la suppression des conteneurs.
+
+## 13. Captures d'écran
+
+Les captures associées au TP sont disponibles dans le dossier `captures/` :
+
+- `01-reseau-docker.png`
+- `02-mysql-demarrage.png`
+- `03-conteneurs-actifs.png`
+- `04-article-publie.png`
+- `05-conteneurs-supprimes.png`
+- `06-persistance-article.png`
+- `07-wordpress-fonctionnel.png`
